@@ -31,7 +31,7 @@
 # =============================================================================
 
 version: 1
-updated_at: "2026-10-15"
+updated_at: "2026-12-03"
 scope: France
 license: MIT
 
@@ -161,6 +161,21 @@ entries:
       - https://www.signal-arnaques.com/scam/view/933622
     false_positives: []
     advice: "Créancier signalé pour des prélèvements mensuels non autorisés."
+
+  - id: sepa-offre-web
+    type: label
+    channel: sepa_debit
+    category: unauthorized_sepa_debit
+    pattern: '^OFFRE WEB( |$)'
+    examples: ["PRLV SEPA Offre Web"]
+    typical_amounts: [49.90]
+    confidence: low
+    status: reported
+    first_seen: "2026-06"
+    sources:
+      - https://www.signal-arnaques.com/forum/view/7169
+    false_positives: ["Libellé très générique : un créancier légitime (opérateur, assureur) peut intituler ainsi une offre souscrite en ligne. N'appliquer que sur channel sepa_debit et libellé réduit à OFFRE WEB."]
+    advice: "Prélèvement récurrent signalé par quelques utilisateurs qui ne reconnaissent pas le créancier. Vérifiez l'identifiant créancier (ICS) dans le détail de l'opération et contestez si vous n'avez signé aucun mandat."
 
   # --- Abonnements cachés (carte) ------------------------------------------
 
@@ -333,6 +348,22 @@ entries:
     false_positives: ["Abonnement souscrit volontairement."]
     advice: "La commande d'une vignette sur ce site peut s'accompagner d'un abonnement mensuel mentionné en bas de formulaire."
 
+  - id: cb-hpy-recommandee
+    type: label
+    channel: card
+    category: opaque_subscription
+    pattern: 'HPY ?\*? ?RECOMMANDEE'
+    examples: ["Hpy*recommandee", "HPYRECOMMANDEE", "Hpy recommandée"]
+    typical_amounts: [49.90]
+    confidence: medium
+    status: reported
+    first_seen: "2025"
+    sources:
+      - https://www.signal-arnaques.com/scam/view/868340
+      - https://info.signal-arnaques.com/remboursement/prlvt/recommandee/
+    false_positives: ["Abonnement souscrit volontairement."]
+    advice: "L'envoi d'un recommandé sur recommandee-en-ligne.com (3 à 6 €) peut s'accompagner d'un abonnement mensuel mentionné en petits caractères. Résiliez sur le site et demandez le remboursement si vous n'y avez pas consenti."
+
 # -----------------------------------------------------------------------------
 # Heuristiques : motifs génériques, à combiner avec le contexte
 # Score suggéré = poids de l'heuristique, cumulable avec les signaux contextuels.
@@ -457,6 +488,24 @@ phishing_campaigns:
     sources:
       - https://www.lyoncapitale.fr/actualite/frais-de-livraison-chronopost-le-retour-dune-arnaque-par-mail
       - https://www.quechoisir.org/actualite-tentative-de-phishing-l-arnaque-au-colis-est-de-retour-n79263/
+  - id: phish-faux-prelevement-banque-de-france
+    period: "2026-11 →"
+    description: >
+      Courriel imitant une notification de la Banque de France : « Un
+      prélèvement SEPA a été enregistré sur votre compte », 847,50 € au
+      profit d'un prétendu cabinet parisien, présenté comme en cours
+      d'exécution. Objectif : faire appeler le numéro indiqué.
+    sources:
+      - https://info.signal-arnaques.com/actualites/flash-arnaques-9-novembre-2026-faux-prelevements-banque/
+  - id: phish-simplescte-fin-essai
+    period: "2026-11 →"
+    description: >
+      Mail au nom de SimplesCTe annonçant la fin d'un essai gratuit et un
+      débit de 29,99 € par mois à partir du 1er décembre 2026. Le lien
+      d'annulation mène à simplescte.com, domaine créé le jour de l'envoi,
+      pour faire saisir la carte bancaire. Aucun débit réel n'est programmé.
+    sources:
+      - https://info.signal-arnaques.com/avis-dexpert/simplescte-faux-abonnement/
 
 # -----------------------------------------------------------------------------
 # Ressources de signalement à proposer à l'utilisateur
