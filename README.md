@@ -1,8 +1,33 @@
-# Bank Scam Labels
+<p align="center">
+  <img src="https://raw.githubusercontent.com/carbure-org/Carbure/main/portal/icon.png" alt="Carbure" width="96">
+</p>
 
-Référentiel ouvert de libellés de transactions bancaires suspectes en France : prélèvements SEPA non autorisés, abonnements cachés par carte, faux avis de débit. Chaque entrée cite ses sources publiques et fournit un motif regex, des montants typiques et des signaux de scoring.
+<h1 align="center">ScamPrint</h1>
 
-*Open referential of suspicious French bank transaction labels (unauthorized SEPA direct debits, hidden card subscriptions), with public sources, regex patterns and scoring signals.*
+<p align="center">
+  <strong>Français</strong> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
+  <strong>Repérez les arnaques sur vos relevés bancaires.</strong><br>
+  Un référentiel ouvert de libellés de transactions suspectes en France : prélèvements SEPA non autorisés,<br>
+  abonnements cachés par carte, faux avis de débit. Sources publiques, motifs regex et signaux de scoring.
+</p>
+
+<p align="center">
+  <strong>📖 Données ouvertes · 🔎 Sources publiques citées · 🧩 Intégrable dans toute application de budget</strong>
+</p>
+
+<p align="center">
+  <a href="https://carbure.org/"><strong>▶ Découvrir Carbure, l'application qui l'utilise</strong></a>
+</p>
+
+<p align="center">
+  <a href="bsl-fr.yaml"><img src="https://img.shields.io/badge/référentiel-bsl--fr.yaml-EF4860" alt="Référentiel : bsl-fr.yaml"></a>
+  <a href="https://github.com/carbure-org/Carbure"><img src="https://img.shields.io/badge/fait_pour-Carbure-EF4860" alt="Fait pour Carbure"></a>
+  <a href="https://github.com/carbure-org/ScamPrint/commits/main"><img src="https://img.shields.io/github/last-commit/carbure-org/ScamPrint" alt="Dernière mise à jour"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licence : MIT"></a>
+</p>
 
 > **Un match n'est pas une preuve de fraude.** Ce référentiel produit des signaux à présenter à l'utilisateur (« libellé signalé par d'autres victimes »), jamais un verdict. Aucune entrée n'affirme qu'une société est frauduleuse.
 
@@ -10,7 +35,7 @@ Référentiel ouvert de libellés de transactions bancaires suspectes en France 
 
 Les arnaques aux prélèvements et aux abonnements cachés laissent une trace identifiable sur les relevés : un créancier SEPA inconnu, un libellé de site étranger après un paiement de 1 €, un montant récurrent typique. Ces informations sont aujourd'hui dispersées entre forums, articles de presse et sites de signalement. Ce projet les rassemble dans un format structuré, lisible par une machine, que n'importe quelle application de gestion de budget peut intégrer.
 
-Il a été créé pour [Carbure](https://carbure.org/), plateforme open source de gestion de budget familial, et il est ouvert à tout autre outil.
+Il a été créé pour [Carbure](https://github.com/carbure-org/Carbure), plateforme open source de gestion de budget familial, et il est ouvert à tout autre outil.
 
 ## Contenu
 
@@ -135,4 +160,4 @@ Pour signaler une fraude :
 
 ## Licence
 
-[MIT](LICENSE) © Ludovic Toinel
+[MIT](LICENSE) © Ludovic Toinel. Si ScamPrint vous est utile, une ⭐ aide d'autres personnes à le découvrir.
