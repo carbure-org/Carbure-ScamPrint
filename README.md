@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/carbure-org/Carbure/main/portal/icon.png" alt="Carbure" width="96">
 </p>
 
-<h1 align="center">ScamPrint</h1>
+<h1 align="center">Carbure ScamPrint</h1>
 
 <p align="center">
   <strong>Français</strong> · <a href="README.en.md">English</a>
