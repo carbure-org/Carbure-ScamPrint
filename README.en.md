@@ -25,7 +25,7 @@
 <p align="center">
   <a href="bsl-fr.yaml"><img src="https://img.shields.io/badge/referential-bsl--fr.yaml-EF4860" alt="Referential: bsl-fr.yaml"></a>
   <a href="https://github.com/carbure-org/Carbure"><img src="https://img.shields.io/badge/made_for-Carbure-EF4860" alt="Made for Carbure"></a>
-  <a href="https://github.com/carbure-org/ScamPrint/commits/main"><img src="https://img.shields.io/github/last-commit/carbure-org/ScamPrint" alt="Last update"></a>
+  <a href="https://github.com/carbure-org/Carbure-ScamPrint/commits/main"><img src="https://img.shields.io/github/last-commit/carbure-org/Carbure-ScamPrint" alt="Last update"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
