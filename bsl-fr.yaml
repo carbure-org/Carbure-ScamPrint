@@ -31,7 +31,7 @@
 # =============================================================================
 
 version: 1
-updated_at: "2026-12-03"
+updated_at: "2026-12-20"
 scope: France
 license: MIT
 
@@ -364,6 +364,41 @@ entries:
     false_positives: ["Abonnement souscrit volontairement."]
     advice: "L'envoi d'un recommandé sur recommandee-en-ligne.com (3 à 6 €) peut s'accompagner d'un abonnement mensuel mentionné en petits caractères. Résiliez sur le site et demandez le remboursement si vous n'y avez pas consenti."
 
+  - id: cb-psp-envoireco
+    type: label
+    channel: card
+    category: opaque_subscription
+    pattern: 'ENVOI ?RECO'
+    examples: ["PSP*ENVOIRECO.CO DUBLIN", "PSP*ENVOIRECO.CO"]
+    typical_amounts: [1.29, 49.00]
+    confidence: medium
+    status: reported
+    first_seen: "2026-05"
+    sources:
+      - https://info.signal-arnaques.com/remboursement/prlvt/envoireco-prelevement/
+      - https://www.signal-arnaques.com/scam/view/927831
+      - https://www.signal-arnaques.com/scam/view/924684
+      - https://www.envoi-reco.com/
+    false_positives: ["Abonnement Envoi-reco Pro souscrit volontairement."]
+    advice: "L'envoi d'un courrier sur envoi-reco.com (essai de 48 h à 1,29 €) peut se prolonger par un abonnement de 49 € par mois. Résiliez sur le site et demandez le remboursement si vous n'y avez pas consenti."
+
+  - id: cb-lomirax
+    type: label
+    channel: card
+    category: opaque_subscription
+    pattern: 'LOMIRAX'
+    examples: ["PSP*LOMIRAX.COM", "HP*lomirax.com"]
+    typical_amounts: [49.80]
+    confidence: medium
+    status: reported
+    first_seen: "2026-12"
+    sources:
+      - https://info.signal-arnaques.com/remboursement/prlvt/lomirax-2/
+      - https://franceverif.fr/fr/site/lomirax.com
+      - https://www.lomirax.com/fr/unsubscribe
+    false_positives: ["Abonnement Lomirax Club souscrit volontairement."]
+    advice: "Une commande sur lomirax.com (beauté, bien-être) peut s'accompagner d'un abonnement « Lomirax Club » de 49,80 € par mois après 14 jours d'essai. Résiliez sur le site et demandez le remboursement si vous n'y avez pas consenti."
+
 # -----------------------------------------------------------------------------
 # Heuristiques : motifs génériques, à combiner avec le contexte
 # Score suggéré = poids de l'heuristique, cumulable avec les signaux contextuels.
@@ -374,12 +409,14 @@ heuristics:
     channel: card
     category: hidden_subscription
     description: "Préfixe de processeur de paiement suivi d'un nom de domaine, avec ville étrangère."
-    pattern: '^(HPY|PYD|SP|SQ|PAYPAL|STRIPE|SUMUP|ZTL|FS) ?\* ?[A-Z0-9 ]+[. ](COM|CO|IO|NET|CC|CLOUD|SHOP|ONLINE|APP)( |$)'
+    pattern: '^(HPY|HP|PSP|PYD|SP|SQ|PAYPAL|STRIPE|SUMUP|ZTL|FS) ?\* ?[A-Z0-9 ]+[. ](COM|CO|IO|NET|CC|CLOUD|SHOP|ONLINE|APP)( |$)'
     weight: 2
     false_positives: ["Nombreux petits e-commerçants légitimes passent par ces processeurs : ne jamais alerter sur ce seul motif."]
     sources:
       - https://www.signal-arnaques.com/scam/view/935541
       - https://www.signal-arnaques.com/forum/view/3018
+      - https://info.signal-arnaques.com/remboursement/prlvt/lomirax-2/
+      - https://info.signal-arnaques.com/remboursement/prlvt/envoireco-prelevement/
 
   - id: h-societe-espagnole-recouvrement
     channel: sepa_debit
@@ -506,6 +543,16 @@ phishing_campaigns:
       pour faire saisir la carte bancaire. Aucun débit réel n'est programmé.
     sources:
       - https://info.signal-arnaques.com/avis-dexpert/simplescte-faux-abonnement/
+  - id: phish-sms-paiement-accepte
+    period: "2026-12 →"
+    description: >
+      SMS « Paiement accepte » annonçant un achat de 269 € pour un service
+      jamais nommé, avec un lien raccourci « pour y acceder ou l'annuler »
+      menant à une fausse page qui demande la carte ou les mots de passe.
+      Variantes au nom d'Amazon et par mail avec fausse facture PDF. Alerte
+      de la gendarmerie de Saône-et-Loire. Aucun paiement réel n'a eu lieu.
+    sources:
+      - https://selectra.info/telecom/actualites/marche/arnaque-paiement-accepte-2026-sms-faux-achat
 
 # -----------------------------------------------------------------------------
 # Ressources de signalement à proposer à l'utilisateur
