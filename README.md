@@ -23,8 +23,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/carbure-org/Carbure-ScamPrint/actions/workflows/validate.yml"><img src="https://github.com/carbure-org/Carbure-ScamPrint/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/carbure-org/Carbure-ScamPrint/commits/main"><img src="https://img.shields.io/github/last-commit/carbure-org/Carbure-ScamPrint?label=updated" alt="Last update"></a>
+  <a href="https://github.com/carbure-org/Carbure-scamprint/actions/workflows/validate.yml"><img src="https://github.com/carbure-org/Carbure-scamprint/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/carbure-org/Carbure-scamprint/commits/main"><img src="https://img.shields.io/github/last-commit/carbure-org/Carbure-scamprint?label=updated" alt="Last update"></a>
   <a href="bsl-fr.yaml"><img src="https://img.shields.io/badge/referential-bsl--fr.yaml-EF4860" alt="Referential: bsl-fr.yaml"></a>
   <a href="#getting-started"><img src="https://img.shields.io/badge/YAML-regex_RE2-CB171E?logo=yaml&logoColor=white" alt="YAML, RE2 regexes"></a>
   <a href="https://carbure.org/en/portail/"><img src="https://img.shields.io/badge/docs-carbure.org-EF4860" alt="Docs"></a>
@@ -169,7 +169,7 @@ php -r 'require "../Carbure/src/lib/Yaml.php"; $d = Carbure\Lib\Yaml::parse(file
 </p>
 
 Questions and help on [Discord](https://discord.gg/QsxYw4Rx9D). A wrong or missing entry?
-[Open an issue](https://github.com/carbure-org/Carbure-ScamPrint/issues).
+[Open an issue](https://github.com/carbure-org/Carbure-scamprint/issues).
 
 ## Contributing
 
