@@ -71,7 +71,8 @@ python3 -c 'import yaml; yaml.safe_load(open("bsl-fr.yaml"))'   # valid YAML for
 - Never push to `main` (it is published to the instances): branch from `origin/main` as
   `<type>/<issue>-<short-topic>`.
 - PRs are squash-merged and the **PR title becomes the commit of `main`**: it follows
-  [Conventional Commits](https://www.conventionalcommits.org/), `type(scope): description`
+  [Conventional Commits](https://www.conventionalcommits.org/), checked by CI:
+  `type(scope): description`
   — English, imperative, lowercase start, no final period (types `feat`, `fix`,
   `security`, `perf`, `refactor`, `docs`, `test`, `ci`, `chore`, `build`, `revert`;
   breaking change `type(scope)!: …`). E.g. `feat(entries): add the fake parcel fees debit`.
