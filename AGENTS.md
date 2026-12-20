@@ -27,7 +27,8 @@ sections, scoring) updates them in a pull request there (French `page.md` and En
 | Path | Content |
 |---|---|
 | `bsl-fr.yaml` | The referential (France, version 1): `normalization`, `categories`, `entries`, `heuristics`, `contextual_signals`, `score_thresholds`, `allowlist`, `phishing_campaigns`, `resources`; fields of an entry described in its header |
-| `README.md`, `README.en.md` | Presentation and contribution rules, French and English |
+| `README.md`, `README.fr.md` | Presentation and contribution rules, English and French |
+| `.github/workflows/validate.yml` | CI: `bsl-fr.yaml` is valid YAML and readable by Carbure |
 
 ## Commands
 
@@ -61,8 +62,25 @@ python3 -c 'import yaml; yaml.safe_load(open("bsl-fr.yaml"))'   # valid YAML for
 - Format: only add sections or optional fields; a breaking change raises `version` and is
   coordinated with Carbure first (the instances are not updated with the referential).
 - `updated_at` changed with every change of the data.
-- Comments of the file and READMEs in French (`README.en.md` kept in step); commits in
+- Comments of the file in French, READMEs in English and French (see [README](#readme)); commits in
   English.
+
+## README
+
+Shared by every carbure-org repository:
+
+- `README.md` in English, `README.fr.md` its French version, changed together; a language
+  switch at the top of both.
+- Header, in this order: icon, title, language switch, tagline, highlights line, call to
+  action (demo or store buttons), badges, then the YouTube video of the project if it has
+  one (server: the teaser; mobile apps: the mobile video).
+- Badges, flat style, in this order: CI (one or more workflows) · version · platform ·
+  stack · docs · license.
+- Chapters, in this order: Features, the presentation chapters of the project, Getting
+  started, its technical chapters, Development, Support, Contributing, License (in French:
+  Fonctionnalités, Démarrer, Développement, Assistance, Contribuer, Licence).
+- The Carbure README presents the server; each mobile app is presented in its own
+  repository; the organization profile (`carbure-org/.github`) presents the whole project.
 
 ## Issues, branches, PRs and commits
 
@@ -87,5 +105,5 @@ python3 -c 'import yaml; yaml.safe_load(open("bsl-fr.yaml"))'   # valid YAML for
 - The file parses with Carbure's reader and as standard YAML (commands above).
 - Each new or changed entry: public source, regex tested on its examples, `false_positives`
   considered, `updated_at` changed.
-- `README.md` and `README.en.md` updated if the format or the sections change, and the
+- `README.md` and `README.fr.md` updated if the format or the sections change, and the
   pages of Carbure-docs (French **and** English) if the behavior in Carbure changes.
