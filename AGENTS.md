@@ -45,6 +45,11 @@ python3 -c 'import yaml; yaml.safe_load(open("bsl-fr.yaml"))'   # valid YAML for
 
 ## Rules
 
+- **Tests**: the CI of every carbure-org repository runs only the lint and the unit tests
+  (and builds). End-to-end tests run only in
+  [Carbure-release](https://github.com/carbure-org/Carbure-release), on the complete
+  environment (`./run.sh`: every component together, before a release); a component keeps
+  its end-to-end tests in its repository, but no CI job of its own runs them.
 - **A match is not a proof of fraud**: an entry is a signal shown to the user, never a
   verdict. Status `reported` by default; no entry states that a company is fraudulent.
 - Every entry cites at least one **public source** (press, official site, public report);
