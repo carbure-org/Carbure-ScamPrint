@@ -39,6 +39,13 @@ Direct debit and hidden subscription scams leave an identifiable trace on bank s
 
 It was created for [Carbure](https://github.com/carbure-org/Carbure), an open source household budget platform, and it is open to any other tool.
 
+- 🏷️ **Reported labels**: SEPA creditors and merchants publicly reported, each with its sources.
+- 🧩 **Generic heuristics**: weighted patterns (foreign domain after a €1 payment, payment processors…).
+- 📊 **Scoring**: contextual signals and thresholds to tell "do you recognize it?" from an alert.
+- ✅ **Allowlist**: official labels often impersonated, to avoid false positives.
+- 🆘 **Advice and resources**: a message for the user and the official services to report fraud.
+- 🌐 **Portable**: plain YAML and RE2-compatible regexes (JavaScript, Python, Java, Go).
+
 ## Contents
 
 | File | Scope |

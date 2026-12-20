@@ -39,6 +39,13 @@ Les arnaques aux prélèvements et aux abonnements cachés laissent une trace id
 
 Il a été créé pour [Carbure](https://github.com/carbure-org/Carbure), plateforme open source de gestion de budget familial, et il est ouvert à tout autre outil.
 
+- 🏷️ **Libellés signalés** : créanciers SEPA et marchands signalés publiquement, chacun avec ses sources.
+- 🧩 **Heuristiques génériques** : motifs pondérés (domaine étranger après un paiement de 1 €, processeurs de paiement…).
+- 📊 **Score** : signaux contextuels et seuils pour distinguer « reconnaissez-vous cette opération ? » d'une alerte.
+- ✅ **Liste blanche** : libellés officiels souvent usurpés, pour éviter les faux positifs.
+- 🆘 **Conseils et ressources** : un message pour l'utilisateur et les services officiels de signalement.
+- 🌐 **Portable** : YAML simple et regex compatibles RE2 (JavaScript, Python, Java, Go).
+
 ## Contenu
 
 | Fichier | Périmètre |
