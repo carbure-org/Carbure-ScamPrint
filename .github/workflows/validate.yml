@@ -1,0 +1,39 @@
+name: Validate
+
+# The referential must stay valid YAML for every reader (PyYAML here) and readable by the
+# YAML reader of Carbure, which accepts a subset of YAML only (see AGENTS.md, Commands).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate bsl-fr.yaml
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: carbure-org/Carbure
+          path: Carbure
+          sparse-checkout: src/lib/Yaml.php
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Valid YAML (PyYAML)
+        run: python3 -c 'import yaml; d = yaml.safe_load(open("bsl-fr.yaml", encoding="utf-8")); print(len(d["entries"]), "entries")'
+
+      - name: Readable by Carbure
+        run: php -r 'require "Carbure/src/lib/Yaml.php"; $d = Carbure\Lib\Yaml::parse(file_get_contents("bsl-fr.yaml")); if (empty($d["entries"])) { fwrite(STDERR, "no entries\n"); exit(1); } echo count($d["entries"]), " entries\n";'

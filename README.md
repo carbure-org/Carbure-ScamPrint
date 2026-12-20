@@ -5,97 +5,101 @@
 <h1 align="center">Carbure ScamPrint</h1>
 
 <p align="center">
-  <strong>Français</strong> · <a href="README.en.md">English</a>
+  <strong>English</strong> · <a href="README.fr.md">Français</a>
 </p>
 
 <p align="center">
-  <strong>Repérez les arnaques sur vos relevés bancaires.</strong><br>
-  Un référentiel ouvert de libellés de transactions suspectes en France : prélèvements SEPA non autorisés,<br>
-  abonnements cachés par carte, faux avis de débit. Sources publiques, motifs regex et signaux de scoring.
+  <strong>Spot scams on your bank statements.</strong><br>
+  An open referential of suspicious bank transaction labels in France: unauthorized SEPA direct debits,<br>
+  hidden card subscriptions, fake debit notices. Public sources, regex patterns and scoring signals.
 </p>
 
 <p align="center">
-  <strong>📖 Données ouvertes · 🔎 Sources publiques citées · 🧩 Intégrable dans toute application de budget</strong>
+  <strong>📖 Open data · 🔎 Public sources cited · 🧩 Fits into any budgeting app</strong>
 </p>
 
 <p align="center">
-  <a href="https://carbure.org/"><strong>▶ Découvrir Carbure, l'application qui l'utilise</strong></a>
+  <a href="https://carbure.org/en/"><strong>▶ Discover Carbure, the app that uses it</strong></a>
 </p>
 
 <p align="center">
-  <a href="bsl-fr.yaml"><img src="https://img.shields.io/badge/référentiel-bsl--fr.yaml-EF4860" alt="Référentiel : bsl-fr.yaml"></a>
-  <a href="https://github.com/carbure-org/Carbure"><img src="https://img.shields.io/badge/fait_pour-Carbure-EF4860" alt="Fait pour Carbure"></a>
-  <a href="https://github.com/carbure-org/Carbure-ScamPrint/commits/main"><img src="https://img.shields.io/github/last-commit/carbure-org/Carbure-ScamPrint" alt="Dernière mise à jour"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licence : MIT"></a>
+  <a href="https://github.com/carbure-org/Carbure-ScamPrint/actions/workflows/validate.yml"><img src="https://github.com/carbure-org/Carbure-ScamPrint/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/carbure-org/Carbure-ScamPrint/commits/main"><img src="https://img.shields.io/github/last-commit/carbure-org/Carbure-ScamPrint?label=updated" alt="Last update"></a>
+  <a href="bsl-fr.yaml"><img src="https://img.shields.io/badge/referential-bsl--fr.yaml-EF4860" alt="Referential: bsl-fr.yaml"></a>
+  <a href="#getting-started"><img src="https://img.shields.io/badge/YAML-regex_RE2-CB171E?logo=yaml&logoColor=white" alt="YAML, RE2 regexes"></a>
+  <a href="https://carbure.org/en/portail/"><img src="https://img.shields.io/badge/docs-carbure.org-EF4860" alt="Docs"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
-> **Un match n'est pas une preuve de fraude.** Ce référentiel produit des signaux à présenter à l'utilisateur (« libellé signalé par d'autres victimes »), jamais un verdict. Aucune entrée n'affirme qu'une société est frauduleuse.
+> **A match is not proof of fraud.** This referential produces signals to show the user ("label reported by other victims"), never a verdict. No entry claims that a company is fraudulent.
 
-## Pourquoi ce référentiel
+## Features
 
-Les arnaques aux prélèvements et aux abonnements cachés laissent une trace identifiable sur les relevés : un créancier SEPA inconnu, un libellé de site étranger après un paiement de 1 €, un montant récurrent typique. Ces informations sont aujourd'hui dispersées entre forums, articles de presse et sites de signalement. Ce projet les rassemble dans un format structuré, lisible par une machine, que n'importe quelle application de gestion de budget peut intégrer.
+Direct debit and hidden subscription scams leave an identifiable trace on bank statements: an unknown SEPA creditor, a foreign website label after a €1 payment, a typical recurring amount. This information is scattered today across forums, press articles and reporting sites. This project gathers it in a structured, machine-readable format that any budgeting application can integrate.
 
-Il a été créé pour [Carbure](https://github.com/carbure-org/Carbure), plateforme open source de gestion de budget familial, et il est ouvert à tout autre outil.
+It was created for [Carbure](https://github.com/carbure-org/Carbure), an open source household budget platform, and it is open to any other tool.
 
-## Contenu
+## Contents
 
-| Fichier | Périmètre |
+| File | Scope |
 |---|---|
 | `bsl-fr.yaml` | France, version 1 |
 
-Le fichier est organisé en sections :
+The file is organized in sections:
 
-| Section | Rôle |
+| Section | Role |
 |---|---|
-| `normalization` | Étapes de nettoyage à appliquer au libellé brut avant tout matching |
-| `categories` | Types d'arnaques, avec description et recours possibles |
-| `entries` | Créanciers ou marchands précis signalés publiquement (`type: label`) |
-| `heuristics` | Motifs génériques pondérés, à combiner avec le contexte |
-| `contextual_signals` | Signaux non textuels à calculer sur l'historique du compte |
-| `score_thresholds` | Seuils d'information et d'alerte |
-| `allowlist` | Libellés officiels souvent usurpés, qui neutralisent les heuristiques |
-| `phishing_campaigns` | Campagnes sans ligne sur le relevé, pour les contenus pédagogiques |
-| `resources` | Services officiels de signalement à proposer à l'utilisateur |
+| `normalization` | Cleaning steps to apply to the raw label before any matching |
+| `categories` | Types of scams, with description and possible remedies |
+| `entries` | Specific creditors or merchants publicly reported (`type: label`) |
+| `heuristics` | Weighted generic patterns, to combine with context |
+| `contextual_signals` | Non-textual signals to compute on the account history |
+| `score_thresholds` | Information and alert thresholds |
+| `allowlist` | Official labels often impersonated, which neutralize the heuristics |
+| `phishing_campaigns` | Campaigns with no line on the statement, for educational content |
+| `resources` | Official reporting services to suggest to the user |
 
-### Catégories
+The labels, advice and descriptions inside the file are in French, since they target French bank statements and French users.
 
-| Clé | Description |
+### Categories
+
+| Key | Description |
 |---|---|
-| `unauthorized_sepa_debit` | Prélèvement SEPA émis sans mandat à partir d'IBAN issus de fuites de données |
-| `hidden_subscription` | Petit paiement initial par carte sur un faux site, suivi de débits récurrents |
-| `opaque_subscription` | Service réel dont l'abonnement est peu visible, pratique contestée |
-| `account_test` | Micro-opération qui vérifie qu'un IBAN ou une carte est actif |
-| `debit_phishing` | Faux avis de prélèvement ou de virement envoyé par mail ou SMS |
+| `unauthorized_sepa_debit` | SEPA direct debit issued without a mandate, using IBANs from data leaks |
+| `hidden_subscription` | Small initial card payment on a fake website, followed by recurring debits |
+| `opaque_subscription` | Real service whose subscription is poorly disclosed, a disputed practice |
+| `account_test` | Micro-transaction that checks whether an IBAN or a card is active |
+| `debit_phishing` | Fake direct debit or transfer notice sent by email or text message |
 
-### Format d'une entrée
+### Entry format
 
 ```yaml
-- id: sepa-ens                      # identifiant stable (kebab-case)
+- id: sepa-ens                      # stable identifier (kebab-case)
   type: label                       # label | heuristic
   channel: sepa_debit               # card | sepa_debit | incoming_transfer | paypal | all
   category: unauthorized_sepa_debit
-  pattern: '^ENS( |$)'              # regex sur le libellé normalisé
+  pattern: '^ENS( |$)'              # regex on the normalized label
   examples: ["Prélèvement européen de ENS"]
   typical_amounts: [{ min: 300, max: 1200 }]
-  confidence: high                  # low | medium | high (fiabilité du signal, pas gravité)
+  confidence: high                  # low | medium | high (signal reliability, not severity)
   status: reported                  # reported | active | obsolete
   first_seen: "2023-04"
   sources: [https://...]
-  false_positives: ["..."]          # cas légitimes connus qui pourraient matcher
-  advice: "Message affichable à l'utilisateur"
+  false_positives: ["..."]          # known legitimate cases that could match
+  advice: "Message that can be shown to the user"
 ```
 
-## Utilisation
+## Getting started
 
-1. **Déduisez le canal** (`card`, `sepa_debit`, `incoming_transfer`, `paypal`) à partir du libellé brut, avant toute normalisation.
-2. **Normalisez le libellé** en suivant les étapes de `normalization` : majuscules, suppression des accents et de la ponctuation, retrait des préfixes bancaires (`PRLV SEPA`, `PAIEMENT PAR CARTE`…), des dates et des fragments de carte.
-3. **Cherchez les correspondances** dans `entries` et `heuristics`, en filtrant sur le canal (une entrée en `channel: all` s'applique à tous les canaux). Vérifiez ensuite `allowlist`.
-4. **Calculez un score** en cumulant les poids (`weight`) des heuristiques et des signaux contextuels, puis comparez-le à `score_thresholds` : à partir de 2, posez la question « Vous reconnaissez cette opération ? » ; à partir de 4, signalez une opération ressemblant à une arnaque connue.
-5. **Affichez le message `advice`** et les `resources` adaptées, jamais une accusation.
+1. **Infer the channel** (`card`, `sepa_debit`, `incoming_transfer`, `paypal`) from the raw label, before any normalization.
+2. **Normalize the label** following the `normalization` steps: uppercase, removal of accents and punctuation, removal of bank prefixes (`PRLV SEPA`, `PAIEMENT PAR CARTE`…), dates and card fragments.
+3. **Look for matches** in `entries` and `heuristics`, filtering on the channel (an entry with `channel: all` applies to every channel). Then check `allowlist`.
+4. **Compute a score** by adding up the weights (`weight`) of the heuristics and contextual signals, then compare it to `score_thresholds`: from 2, ask "Do you recognize this transaction?"; from 4, flag a transaction that looks like a known scam.
+5. **Show the `advice` message** and the relevant `resources`, never an accusation.
 
-Les regex n'utilisent ni lookbehind ni flags inline : elles fonctionnent telles quelles en JavaScript, Python, Java et Go (RE2).
+The regexes use neither lookbehind nor inline flags: they work as is in JavaScript, Python, Java and Go (RE2).
 
-### Exemple en Python
+### Python example
 
 ```python
 import re
@@ -130,34 +134,57 @@ print(norm, [h["id"] for h in hits])
 # HPY*F AUTO CO ['cb-f-auto-co', 'h-processeur-domaine-etranger']
 ```
 
-Cet exemple ne filtre pas sur le canal et ne calcule pas de score : il montre seulement la normalisation et le matching.
+This example does not filter on the channel and does not compute a score: it only shows normalization and matching.
 
-## Contribuer
+## Disclaimer
 
-Les contributions sont bienvenues, par pull request ou par issue. Pour qu'une entrée soit acceptée :
+This referential is provided for information only, with no guarantee of accuracy or completeness. It replaces neither the advice of your bank nor that of the authorities. In case of an unauthorized transaction, contact your bank as soon as possible: in France, you have 13 months to dispute an unauthorized direct debit.
 
-- **Citez au moins une source publique** (article de presse, site officiel, signalement sur un forum ou sur Signal-Arnaques). Les témoignages privés ne suffisent pas.
-- **Utilisez le statut `reported`** par défaut. Le référentiel décrit des signalements, pas des condamnations.
-- **Renseignez `false_positives`** dès qu'un commerçant légitime pourrait correspondre au motif.
-- **Testez votre regex** sur les libellés de `examples`, après normalisation, et vérifiez sa portabilité (pas de lookbehind, pas de flags inline).
-- **Mettez à jour `updated_at`** en tête de fichier.
+To report fraud in France:
 
-Pour marquer une entrée comme `obsolete` (créancier disparu, campagne terminée), ouvrez une pull request avec une source qui l'atteste.
+- [Perceval](https://www.service-public.fr/particuliers/vosdroits/R46526) for bank card fraud
+- [Cybermalveillance.gouv.fr](https://www.cybermalveillance.gouv.fr/) for assistance
+- [33700](https://www.33700.fr/) for fraudulent text messages and calls
 
-## Contestation et retrait
+## Dispute and removal
 
-Si vous représentez une entreprise et estimez qu'une entrée vous concerne à tort, ouvrez une issue en précisant l'identifiant de l'entrée et les éléments qui justifient sa modification ou son retrait. Chaque demande est examinée.
+If you represent a company and believe an entry wrongly concerns you, open an issue giving the entry identifier and the evidence that justifies its change or removal. Every request is reviewed.
 
-## Avertissement
+## Development
 
-Ce référentiel est fourni à titre informatif, sans garantie d'exactitude ni d'exhaustivité. Il ne remplace ni l'avis de votre banque ni celui des autorités. En cas d'opération non autorisée, contactez votre banque au plus vite : vous disposez de 13 mois pour contester un prélèvement non autorisé.
+The referential is a single file, `bsl-fr.yaml`. Before a pull request, check that it is
+valid YAML for every reader, and readable by Carbure (its YAML reader accepts a subset of
+YAML only), next to a Carbure checkout:
 
-Pour signaler une fraude :
+```bash
+python3 -c 'import yaml; yaml.safe_load(open("bsl-fr.yaml"))'
+php -r 'require "../Carbure/src/lib/Yaml.php"; $d = Carbure\Lib\Yaml::parse(file_get_contents("bsl-fr.yaml")); echo count($d["entries"]), " entries\n";'
+```
 
-- [Perceval](https://www.service-public.fr/particuliers/vosdroits/R46526) pour une fraude à la carte bancaire
-- [Cybermalveillance.gouv.fr](https://www.cybermalveillance.gouv.fr/) pour une assistance
-- [33700](https://www.33700.fr/) pour les SMS et appels frauduleux
+## Support
 
-## Licence
+<p>
+  <a href="https://discord.gg/QsxYw4Rx9D"><img src="https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Carbure Discord server"></a>
+  <a href="https://www.youtube.com/@carbure-org"><img src="https://img.shields.io/badge/YouTube-Watch%20the%20videos-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch the Carbure videos on YouTube"></a>
+</p>
 
-[MIT](LICENSE) © Ludovic Toinel. Si ScamPrint vous est utile, une ⭐ aide d'autres personnes à le découvrir.
+Questions and help on [Discord](https://discord.gg/QsxYw4Rx9D). A wrong or missing entry?
+[Open an issue](https://github.com/carbure-org/Carbure-ScamPrint/issues).
+
+## Contributing
+
+Contributions are welcome, through a pull request or an issue. For an entry to be accepted:
+
+- **Cite at least one public source** (press article, official website, report on a forum or on Signal-Arnaques). Private testimonies are not enough.
+- **Use the `reported` status** by default. The referential describes reports, not convictions.
+- **Fill in `false_positives`** whenever a legitimate merchant could match the pattern.
+- **Test your regex** on the `examples` labels, after normalization, and check its portability (no lookbehind, no inline flags).
+- **Update `updated_at`** at the top of the file.
+
+To mark an entry as `obsolete` (creditor gone, campaign over), open a pull request with a source that proves it.
+
+If ScamPrint is useful to you, a ⭐ helps other people discover it.
+
+## License
+
+[MIT](LICENSE) © Ludovic Toinel.
