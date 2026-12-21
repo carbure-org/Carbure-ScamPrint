@@ -31,7 +31,7 @@
 # =============================================================================
 
 version: 1
-updated_at: "2026-12-20"
+updated_at: "2026-12-21"
 scope: France
 license: MIT
 
@@ -176,6 +176,22 @@ entries:
       - https://www.signal-arnaques.com/forum/view/7169
     false_positives: ["Libellé très générique : un créancier légitime (opérateur, assureur) peut intituler ainsi une offre souscrite en ligne. N'appliquer que sur channel sepa_debit et libellé réduit à OFFRE WEB."]
     advice: "Prélèvement récurrent signalé par quelques utilisateurs qui ne reconnaissent pas le créancier. Vérifiez l'identifiant créancier (ICS) dans le détail de l'opération et contestez si vous n'avez signé aucun mandat."
+
+  - id: sepa-karsyl
+    type: label
+    channel: sepa_debit
+    category: opaque_subscription
+    pattern: 'KARSYL'
+    examples: ["PRLV KARSYL CONTRAT", "SEPA KARSYL"]
+    typical_amounts: [11.90]
+    confidence: medium
+    status: reported
+    first_seen: "2026-02"
+    sources:
+      - https://www.lettre-resiliation.com/actualites/loisirs/prelevements-karsyl.html
+      - https://www.resilier.com/guides/loisirs-shopping/resilier-karsyl
+    false_positives: ["Contrat d'assistance Karsyl souscrit en connaissance de cause."]
+    advice: "Des consommateurs signalent ce prélèvement mensuel (environ 11,90 €) après un appel promettant un remboursement ou une aide, suivi d'une signature électronique qui valait mandat. Si vous n'avez pas voulu souscrire, résiliez par écrit et contestez le prélèvement auprès de votre banque (8 semaines, 13 mois sans mandat valable)."
 
   # --- Abonnements cachés (carte) ------------------------------------------
 
@@ -553,6 +569,18 @@ phishing_campaigns:
       de la gendarmerie de Saône-et-Loire. Aucun paiement réel n'a eu lieu.
     sources:
       - https://selectra.info/telecom/actualites/marche/arnaque-paiement-accepte-2026-sms-faux-achat
+  - id: phish-colis-noel-ajout-wallet
+    period: "2026-12 →"
+    description: >
+      Faux SMS de colis de Noël bloqué qui fait saisir la carte sur un faux
+      site, puis appel d'un faux conseiller bancaire qui demande un code SMS
+      ou une validation dans l'application « pour annuler un paiement
+      suspect ». La validation ajoute en réalité la carte à Apple Pay ou
+      Google Wallet sur le téléphone de l'escroc, qui paie ensuite sans
+      contact en magasin : les débits apparaissent comme des achats carte
+      ordinaires.
+    sources:
+      - https://selectra.info/telecom/actualites/marche/arnaque-noel-code-sms-carte-wallet
 
 # -----------------------------------------------------------------------------
 # Ressources de signalement à proposer à l'utilisateur
